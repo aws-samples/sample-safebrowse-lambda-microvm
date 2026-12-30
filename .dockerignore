@@ -1,0 +1,25 @@
+# Keep the Docker build context small and reproducible.
+# The image installs deps with `npm ci` and builds from source inside the
+# builder stage, so host build artifacts and modules are never needed.
+node_modules
+**/node_modules
+dist
+**/dist
+*.tsbuildinfo
+**/*.tsbuildinfo
+
+# Repo tooling / docs not needed to build the runtime image.
+.git
+.gitignore
+.kiro
+.vscode
+.cursor
+**/*.md
+**/*.test.ts
+**/*.spec.ts
+
+# Local env / logs
+.env
+.env.*
+*.log
+.DS_Store

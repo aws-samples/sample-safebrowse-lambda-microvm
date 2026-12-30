@@ -1,0 +1,88 @@
+{
+  "$comment": [
+    "SafeBrowse LinuxServer Chromium — run-microvm launch configuration.",
+    "Consumed by the Control_Plane create-session path when it calls run-microvm.",
+    "Port 3000 is the internal HTTP target behind the AWS HTTPS MicroVM endpoint;",
+    "the session proxy attaches X-aws-proxy-port: 3000 and a token scoped to port 3000.",
+    "Port 3001 (HTTPS) is for local validation only (curl -k https://localhost:3001/)."
+  ],
+
+  "image": {
+    "$comment": [
+      "Reference to the LinuxServer Chromium image built from microvm-image/Dockerfile.",
+      "Pin 'ref' to the immutable digest after push for reproducible MicroVM boots.",
+      "No account-specific ARN is committed; pass -c microvmImageRef=<image ARN or digest> at synth/deploy."
+    ],
+    "tag": "safebrowse-linuxserver-chromium:latest",
+    "ref": "safebrowse-browser-runtime@sha256:REPLACE_WITH_PUSHED_DIGEST",
+    "dockerfile": "microvm-image/Dockerfile",
+    "buildContext": ".",
+    "base": "lscr.io/linuxserver/chromium:075b0b99-ls64@sha256:6d2a8da6a45d4083a7287211a619ca29fdb518ebea0ef562c27392ba2f6698d2"
+  },
+
+  "snapshot": {
+    "$comment": [
+      "Snapshot enabled so MicroVM boots from a pre-initialized Chromium environment.",
+      "Ready when TCP port 3000 accepts connections (Chromium HTTP UI)."
+    ],
+    "enabled": true,
+    "readySignal": {
+      "channel": "tcp",
+      "port": 3000
+    }
+  },
+
+  "sizing": {
+    "$comment": [
+      "MicroVM sizing. 2 GB / 1 vCPU baseline for full desktop Chromium UI;",
+      "4 GB / 2 vCPU peak for heavier sessions."
+    ],
+    "baseline": { "memoryMb": 2048, "vcpu": 1, "endpointBandwidthMbps": 4 },
+    "peak": { "memoryMb": 4096, "vcpu": 2, "endpointBandwidthMbps": 8 }
+  },
+
+  "networking": {
+    "$comment": [
+      "Chromium listens on 3000 (HTTP). AWS exposes an HTTPS endpoint that forwards",
+      "to internal port 3000. Auth tokens must allow port 3000 only (not allPorts)."
+    ],
+    "port": 3000,
+    "localValidationPort": 3001,
+    "protocol": "http",
+    "portSubprotocol": "lambda-microvms.port.3000",
+    "authTokenAllowedPorts": [3000]
+  },
+
+  "session": {
+    "$comment": [
+      "One MicroVM per session, dedicated and non-reusable."
+    ],
+    "microVmsPerSession": 1,
+    "dedicatedOnDemand": true,
+    "reusable": false
+  },
+
+  "provisioning": {
+    "$comment": [
+      "Provisioning budgets. browserReadyTimeoutSec waits for port 3000 to open."
+    ],
+    "provisionTimeoutSec": 10,
+    "browserReadyTimeoutSec": 15,
+    "parallelProvisioning": true
+  },
+
+  "entrypoint": {
+    "$comment": [
+      "LinuxServer Chromium image entrypoint (s6-managed); no custom Node launcher."
+    ],
+    "image": "lscr.io/linuxserver/chromium:075b0b99-ls64@sha256:6d2a8da6a45d4083a7287211a619ca29fdb518ebea0ef562c27392ba2f6698d2"
+  },
+
+  "environment": {
+    "$comment": [
+      "Runtime environment mirrored in the Dockerfile and deploy-microvm-image.sh."
+    ],
+    "PUID": "1000",
+    "PGID": "1000"
+  }
+}

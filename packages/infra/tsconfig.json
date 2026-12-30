@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "./",
+    "outDir": "./dist",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "composite": false,
+    "noEmit": true
+  },
+  "include": ["bin/**/*.ts", "lib/**/*.ts", "config/**/*.ts", "lambda/**/*.ts", "gateway/**/*.ts"],
+  "exclude": ["node_modules", "cdk.out", "dist", "**/*.test.ts", "**/*.spec.ts"]
+}

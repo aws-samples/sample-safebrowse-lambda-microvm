@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+cdk.out/
+graphify-out/
+
+# Deploy / packaging artifacts
+*.zip
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+
+# Ignore cursor AI rules
+.cursor/rules/codacy.mdc
+
+# Local agent/spec files
+.kiro/
+MEMORY.md
+
+# Committed template for the web UI build variables
+!packages/web-ui/.env.example

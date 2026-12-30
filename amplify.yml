@@ -1,0 +1,22 @@
+version: 1
+applications:
+  - appRoot: packages/web-ui
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            - npm ci
+            - npm run build --workspace=@safebrowse/shared
+            - npm run build --workspace=@safebrowse/control-plane
+        build:
+          commands:
+            # Fail the build unless the exact-origin CSP <meta> can be injected.
+            - SAFEBROWSE_REQUIRE_CSP_META=1 npm run build --workspace=@safebrowse/web-ui
+      artifacts:
+        baseDirectory: dist
+        files:
+          - "**/*"
+      cache:
+        paths:
+          - node_modules/**/*
+          - ../../node_modules/**/*

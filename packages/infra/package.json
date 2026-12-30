@@ -1,0 +1,36 @@
+{
+  "name": "@safebrowse/infra",
+  "version": "0.1.0",
+  "license": "MIT-0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "synth": "cdk synth",
+    "deploy": "cdk deploy",
+    "diff": "cdk diff",
+    "test": "vitest run",
+    "nag": "tsx bin/cdk-nag-check.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-cloudwatch-logs": "3.1079.0",
+    "@aws-sdk/client-dynamodb": "3.1079.0",
+    "@aws-sdk/client-lambda-microvms": "3.1079.0",
+    "@aws-sdk/lib-dynamodb": "3.1079.0",
+    "@safebrowse/control-plane": "*",
+    "@safebrowse/shared": "*",
+    "aws-cdk-lib": "2.280.0",
+    "constructs": "10.6.0"
+  },
+  "devDependencies": {
+    "@aws-crypto/sha256-js": "1.2.2",
+    "@aws-sdk/client-ssm": "3.1079.0",
+    "@smithy/signature-v4": "5.6.2",
+    "@types/aws-lambda": "8.10.162",
+    "@types/node": "22.20.0",
+    "aws-cdk": "2.1152.0",
+    "cdk-nag": "3.1.0",
+    "esbuild": "0.28.1",
+    "tsx": "4.22.5",
+    "vitest": "5.1.1"
+  }
+}
